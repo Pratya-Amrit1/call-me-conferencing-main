@@ -53,33 +53,7 @@ npm start
 
 ---
 
-- #### Using Docker
 
-![docker](public/assets/docker.png)
-
-Install [docker engine](https://docs.docker.com/engine/install/) and [docker compose](https://docs.docker.com/compose/install/)
-
-```shell
-# Clone this repo
-git clone https://github.com/miroslavpejic85/call-me.git
-
-# Go to to dir call-me
-cd call-me
-
-# Copy .env.template to .env
-cp .env.template .env
-
-# Create your own docker-compose.yml
-cp docker-compose.template.yml docker-compose.yml
-
-# Get official image from Docker Hub
-docker-compose pull
-
-# Create and start containers
-docker-compose up
-```
-
----
 
 1. `Open` your browser and visit [http://localhost:8000](http://localhost:8000).
 
@@ -107,42 +81,3 @@ You can explore a `widget` example that demonstrates this functionality [here](.
 
 ---
 
-## Fast Integration
-
-![iframe](public/assets/iframe.png)
-
-Easily integrate `Call-Me` into your website or application with a [simple iframe](https://codepen.io/Miroslav-Pejic/pen/qEWBaKP). Just add the following code to your project:
-
-```html
-<iframe
-    allow="camera; microphone; fullscreen; clipboard-read; clipboard-write; web-share; autoplay"
-    src="https://cme.mirotalk.com/"
-    style="width: 100vw; height: 100vh; border: 0px;"
-></iframe>
-```
-
----
-
-## API
-
-Get all connected users
-
-```shell
-# Get all connected users
-curl -X GET "http://localhost:8000/api/v1/users" -H "authorization: call_me_api_key_secret" -H "Content-Type: application/json"
-curl -X GET "https://cme.mirotalk.com/api/v1/users" -H "authorization: call_me_api_key_secret" -H "Content-Type: application/json"
-
-# Generate call links for connected users to call
-curl -X GET "http://localhost:8000/api/v1/connected?user=call-me" -H "authorization: call_me_api_key_secret" -H "Content-Type: application/json"
-curl -X GET "https://cme.mirotalk.com/api/v1/connected?user=call-me" -H "authorization: call_me_api_key_secret" -H "Content-Type: application/json"
-```
-
-Docs: http://localhost:8000/api/v1/docs/ or you can check it out live in prod [here](https://cme.mirotalk.com/api/v1/docs/).
-
----
-
-## Self-Hosting
-
-To install this on your VPS, VDS, or personal server, please follow the instructions in **[the self-hosting documentation](./doc/self-hosting.md)**.
-
----
